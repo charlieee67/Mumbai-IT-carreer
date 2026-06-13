@@ -6,7 +6,6 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-
 import javax.crypto.SecretKey;
 import java.util.Date;
 import java.util.function.Function;
@@ -25,7 +24,6 @@ public class JwtService {
     }
 
     public String generateToken(String email) {
-
         return Jwts.builder()
                 .setSubject(email)
                 .setIssuedAt(new Date())
@@ -84,7 +82,6 @@ public class JwtService {
 
     private boolean isTokenExpired(
             String token) {
-
         return extractClaim(
                 token,
                 Claims::getExpiration
