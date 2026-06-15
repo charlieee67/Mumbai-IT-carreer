@@ -27,7 +27,6 @@ public class AuthController {
                 "User registered successfully"
         );
     }
-
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(
             @Valid @RequestBody LoginRequest request) {

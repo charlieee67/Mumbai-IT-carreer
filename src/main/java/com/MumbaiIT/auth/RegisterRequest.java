@@ -10,7 +10,7 @@ import lombok.Data;
 @Data
 public class RegisterRequest {
 
-    @NotBlank(message = "Full name i    s required")
+    @NotBlank(message = "Full name is required")
     private String fullName;
 
     @Email(message = "Invalid email format")
