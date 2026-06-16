@@ -1,4 +1,5 @@
 package com.MumbaiIT.entities;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import lombok.AllArgsConstructor;
@@ -27,6 +28,7 @@ public class User {
     private String email;
 
     @Column( length = 255)
+    @JsonIgnore
 //    @NotBlank(message = "Password is required")
 //    @Size(min = 6, message = "Password must be at least 6 characters")
     private String password;

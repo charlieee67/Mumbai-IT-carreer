@@ -5,6 +5,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
@@ -29,8 +30,16 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll()
-
+                        .requestMatchers(HttpMethod.PUT, "/api/applications/*/status").hasAnyRole("RECRUITER", "ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/jobs/*/applications").hasAnyRole("RECRUITER", "ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/applications/my")
+                        .hasRole("JOB_SEEKER")
+                        .requestMatchers(HttpMethod.GET, "/api/jobs")   .permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/jobs/*/apply").hasRole("JOB_SEEKER")
                         .requestMatchers("/api/role/jobseeker")
+                        .hasAnyRole("JOB_SEEKER", "RECRUITER", "ADMIN")
+
+                        .requestMatchers(HttpMethod.POST,"/api/role/jobseeker")
                         .hasAnyRole("JOB_SEEKER", "RECRUITER", "ADMIN")
 
                         .requestMatchers("/api/role/recruiter")
